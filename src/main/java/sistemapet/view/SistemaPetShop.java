@@ -46,6 +46,7 @@ public class SistemaPetShop {
             System.out.println("5 - Excluir cliente");
             System.out.println("6 - Excluir animal");
             System.out.println("7 - Editar cliente");
+            System.out.println("8 - Editar animal");
             System.out.println("0 - Sair");
 
             System.out.print("Escolha uma opção: ");
@@ -238,6 +239,46 @@ public class SistemaPetShop {
                         }
 
                         break;
+
+                    case 8: {
+
+                        System.out.println("\n===== EDITAR ANIMAL =====");
+
+                        System.out.print("Digite o ID do animal: ");
+                        Long idEdicaoAnimal = Long.parseLong(entrada.nextLine());
+
+                        Animal animalEditar =
+                                animalService.buscarPorId(idEdicaoAnimal);
+
+                        if (animalEditar == null) {
+                            System.out.println("Animal não encontrado!");
+                            break;
+                        }
+
+                        System.out.println("\nAnimal encontrado!");
+                        System.out.println("Nome atual: " + animalEditar.getNome());
+                        System.out.println("Idade atual: " + animalEditar.getIdade());
+
+                        System.out.print("Novo nome: ");
+                        String novoNomeAnimal = entrada.nextLine();
+
+                        System.out.print("Nova idade: ");
+                        int novaIdade = Integer.parseInt(entrada.nextLine());
+
+                        if (novoNomeAnimal.isBlank() || novaIdade < 0) {
+                            System.out.println("Dados inválidos!");
+                            break;
+                        }
+
+                        animalEditar.setNome(novoNomeAnimal);
+                        animalEditar.setIdade(novaIdade);
+
+                        System.out.println("\nAnimal atualizado com sucesso!");
+                        System.out.println("Novo nome: " + animalEditar.getNome());
+                        System.out.println("Nova idade: " + animalEditar.getIdade());
+
+                        break;
+                    }
 
                     case 0:
 

@@ -31,5 +31,13 @@ public abstract class Animal {
         return cliente;
     }
 
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+
+    public void setIdade(int idade) {
+        this.idade = idade;
+    }
+
     public abstract void emitirSom();
 }
